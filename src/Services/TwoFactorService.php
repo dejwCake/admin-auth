@@ -31,6 +31,8 @@ final readonly class TwoFactorService
 
     private const int REPLAY_TTL_SECONDS = 150;
 
+    private const string TRIMMED_CHARACTERS = " \n\r\t\v\0";
+
     public function __construct(
         private Google2FA $google2fa,
         private Cache $cache,
@@ -187,7 +189,7 @@ final readonly class TwoFactorService
      */
     public function verifyRecoveryCode(Model&TwoFactorAuthenticatable $user, string $code): bool
     {
-        $code = Str::lower(trim($code));
+        $code = Str::lower(trim($code, self::TRIMMED_CHARACTERS));
         if ($code === '') {
             return false;
         }

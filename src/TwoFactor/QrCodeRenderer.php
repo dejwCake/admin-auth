@@ -13,6 +13,8 @@ final readonly class QrCodeRenderer
 {
     private const int SIZE = 192;
 
+    private const string TRIMMED_CHARACTERS = " \n\r\t\v\0";
+
     /**
      * Render the text as an SVG QR code that can be inlined in HTML.
      */
@@ -22,6 +24,6 @@ final readonly class QrCodeRenderer
             ->writeString($text);
 
         // Drop the XML declaration.
-        return trim(substr($svg, (int) strpos($svg, "\n") + 1));
+        return trim(substr($svg, (int) strpos($svg, "\n") + 1), self::TRIMMED_CHARACTERS);
     }
 }

@@ -24,6 +24,8 @@ use function assert;
  */
 final class AdminSecurityResetController extends Controller
 {
+    private const string TRIMMED_CHARACTERS = " \n\r\t\v\0";
+
     private readonly string $guard;
 
     public function __construct(
@@ -101,7 +103,10 @@ final class AdminSecurityResetController extends Controller
             return '';
         }
 
-        $name = trim((string) ($actor->getAttribute('full_name') ?? $actor->getAttribute('name') ?? ''));
+        $name = trim(
+            (string) ($actor->getAttribute('full_name') ?? $actor->getAttribute('name') ?? ''),
+            self::TRIMMED_CHARACTERS,
+        );
 
         return $name !== '' ? $name : (string) $actor->getAttribute('email');
     }

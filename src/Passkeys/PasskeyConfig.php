@@ -13,6 +13,8 @@ use Webauthn\CeremonyStep\CeremonyStepManagerFactory;
  */
 final readonly class PasskeyConfig
 {
+    private const string TRIMMED_CHARACTERS = " \n\r\t\v\0";
+
     public function __construct(private Config $config)
     {
     }
@@ -44,7 +46,10 @@ final readonly class PasskeyConfig
         $origins = $this->config->get('admin-auth.passkeys.allowed_origins') ?? [];
         $origins = is_array($origins) ? $origins : explode(',', (string) $origins);
         $origins = array_values(array_filter(
-            array_map(static fn (string|int $origin): string => rtrim(trim((string) $origin), '/'), $origins),
+            array_map(
+                static fn (string|int $origin): string => rtrim(trim((string) $origin, self::TRIMMED_CHARACTERS), '/'),
+                $origins,
+            ),
             static fn (string $origin): bool => $origin !== '',
         ));
 

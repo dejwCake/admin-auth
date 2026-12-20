@@ -1,6 +1,6 @@
 services:
   test:
-    image: dejwcake/php8.5:2
+    image: dejwcake/php8.6:1
     environment:
       DB_CONNECTION: "${DB_CONNECTION:-mariadb}"
       DB_DATABASE: "${DB_DATABASE:-laravel}"
@@ -43,7 +43,7 @@ services:
       start_period: 30s
 
   php-qa:
-    image: dejwcake/phpqa8.5:1
+    image: dejwcake/phpqa8.6:1
     volumes:
       - .:/var/www/html:delegated
 

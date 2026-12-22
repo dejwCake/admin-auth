@@ -131,7 +131,7 @@ final readonly class TwoFactorChallenge
      */
     private function countAttempt(string $throttleKey, string $field): void
     {
-        if ($this->rateLimiter->hit($throttleKey, self::DECAY_SECONDS) <= self::MAX_ATTEMPTS) {
+        if ($this->rateLimiter->increment($throttleKey, self::DECAY_SECONDS) <= self::MAX_ATTEMPTS) {
             return;
         }
 

@@ -49,7 +49,7 @@ final readonly class PasskeyLogin
         try {
             $user = $this->userOf($this->passkeyService->authenticate($session, $credential)->admin_user_id);
         } catch (ValidationException $validationException) {
-            $this->rateLimiter->hit($throttleKey, self::DECAY_SECONDS);
+            $this->rateLimiter->increment($throttleKey, self::DECAY_SECONDS);
 
             throw $validationException;
         }

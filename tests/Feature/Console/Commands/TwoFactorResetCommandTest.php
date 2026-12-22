@@ -42,7 +42,7 @@ class TwoFactorResetCommandTest extends AdminUserTestCase
         $twoFactorService = $this->app->make(TwoFactorService::class);
         $twoFactorService->verifyCode($user, $this->currentCode($user));
         $rateLimiter = $this->app->make(RateLimiter::class);
-        $rateLimiter->hit($twoFactorService->throttleKey($user));
+        $rateLimiter->increment($twoFactorService->throttleKey($user));
 
         $this->artisan('admin-auth:two-factor-reset', ['email' => 'john@example.com', '--force' => true])
             ->assertExitCode(0);

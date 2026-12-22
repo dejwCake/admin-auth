@@ -40,7 +40,7 @@ class ResetTest extends AdminUserTestCase
         $this->enrol($user);
         $rateLimiter = $this->app->make(RateLimiter::class);
         $throttleKey = $this->app->make(TwoFactorService::class)->throttleKey($user);
-        $rateLimiter->hit($throttleKey, 60);
+        $rateLimiter->increment($throttleKey, 60);
 
         $this->service()->reset($user->fresh());
 
